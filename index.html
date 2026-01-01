@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>靜日和 Shizu Hiyori | 點餐系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <h1>靜日和</h1>
+            <p class="tagline">SHIZU HIYORI - 24H SELF-SERVICE</p>
+        </div>
+        <div class="system-info">
+            <span id="live-date"></span>
+            <span id="live-clock"></span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="menu-section">
+            <nav class="category-nav">
+                <button class="nav-btn active" onclick="filterMenu('all')">全部品項</button>
+                <button class="nav-btn" onclick="filterMenu('coffee')">精品咖啡</button>
+                <button class="nav-btn" onclick="filterMenu('milk')">特調奶茶</button>
+                <button class="nav-btn" onclick="filterMenu('tea')">日系茶飲</button>
+            </nav>
+            <div class="menu-grid" id="menu-grid"></div>
+        </section>
+
+        <aside class="cart-section">
+            <div class="cart-header">點餐明細</div>
+            
+            <div class="min-order-box">
+                <div class="min-order-text">
+                    <span id="min-status-msg">低消門檻 NT$ 150</span>
+                    <span id="diff-label">(還差 $<span id="diff-amount">150</span>)</span>
+                </div>
+                <div class="progress-container">
+                    <div id="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="cart-list" id="cart-list">
+                <div class="empty-msg">請由左方選擇飲品</div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>總計金額</span>
+                    <span class="total-price">NT$ <span id="total-amount">0</span></span>
+                </div>
+                <button id="checkout-btn" class="checkout-btn" disabled onclick="processCheckout()">未達門檻</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+:root {
+    --primary: #5c6e58; /* 抹茶綠 */
+    --accent: #d4a373;  /* 木質棕 */
+    --bg: #fdfcf8;      /* 和紙白 */
+    --warn: #e6a23c;    /* 提醒橘 */
+}
+
+body {
+    margin: 0;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg);
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+h1 { margin: 0; letter-spacing: 8px; color: var(--primary); }
+.tagline { margin: 0; font-size: 11px; color: #aaa; letter-spacing: 1px; }
+.system-info { text-align: right; font-family: monospace; color: var(--primary); font-size: 1.1rem; }
+
+.container { display: flex; flex: 1; padding: 25px; gap: 25px; overflow: hidden; }
+
+/* 導覽列 */
+.category-nav { display: flex; gap: 12px; margin-bottom: 20px; }
+.nav-btn {
+    padding: 8px 20px;
+    border: 1px solid var(--primary);
+    background: transparent;
+    border-radius: 20px;
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: bold;
+    transition: 0.3s;
+}
+.nav-btn.active, .nav-btn:hover { background: var(--primary); color: white; }
+
+/* 菜單網格 */
+.menu-section { flex: 3; display: flex; flex-direction: column; }
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+.menu-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #eee;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.menu-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-color: var(--accent); }
+.item-img { width: 100%; height: 120px; border-radius: 8px; object-fit: cover; margin-bottom: 10px; }
+.item-name { font-weight: bold; display: block; font-size: 1rem; }
+.item-en { font-size: 0.7rem; color: #bbb; display: block; margin-bottom: 8px; }
+.price { color: var(--accent); font-weight: bold; font-size: 1.1rem; }
+
+/* 購物車區 */
+.cart-section { flex: 1; background: #fff; border-radius: 15px; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+.cart-header { font-weight: bold; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
+
+/* 低消進度條 */
+.min-order-box { background: #fffcf5; padding: 12px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #f9ecd8; }
+.min-order-text { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 8px; font-weight: bold; color: var(--warn); }
+.progress-container { width: 100%; height: 6px; background: #eee; border-radius: 3px; }
+#progress-fill { width: 0%; height: 100%; background: var(--primary); transition: 0.4s; }
+
+.cart-list { flex: 1; overflow-y: auto; font-size: 0.9rem; }
+.cart-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.empty-msg { color: #ccc; text-align: center; margin-top: 40px; }
+
+.cart-footer { border-top: 2px solid var(--primary); padding-top: 15px; }
+.total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.total-price { font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+
+.checkout-btn {
+    width: 100%; padding: 15px; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.3s;
+    background: #ccc; color: white;
+}
+.checkout-btn:not(:disabled) { background: var(--primary); }
+.checkout-btn:not(:disabled):hover { background: #4a5947; }

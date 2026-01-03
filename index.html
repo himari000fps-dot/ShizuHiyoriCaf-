@@ -21,12 +21,14 @@
 
     <main class="container">
         <section class="menu-section">
-            <nav class="category-nav">
-                <button class="nav-btn active" onclick="filterMenu('all')">全部品項</button>
-                <button class="nav-btn" onclick="filterMenu('coffee')">精品咖啡</button>
-                <button class="nav-btn" onclick="filterMenu('milk')">特調奶茶</button>
-                <button class="nav-btn" onclick="filterMenu('tea')">日系茶飲</button>
-            </nav>
+            <div class="nav-menu">
+    <button class="nav-btn active" onclick="filterMenu('all')">全部品項</button>
+    <button class="nav-btn" onclick="filterMenu('coffee')">核心咖啡</button>
+    <button class="nav-btn" onclick="filterMenu('non-coffee')">非咖啡飲品</button>
+    <button class="nav-btn" onclick="filterMenu('soda')">氣泡飲/冷飲</button>
+    <button class="nav-btn" onclick="filterMenu('snack')">小點心</button>
+    <button class="nav-btn" onclick="filterMenu('set')">組合套餐</button>
+</div>
             <div class="menu-grid" id="menu-grid"></div>
         </section>
 
